@@ -6,10 +6,10 @@ import type { Collection } from "@/types/shopify";
 
 export function CategoryGrid({ collections }: { collections: Collection[] }) {
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2" data-card-group>
       {collections.map((collection) => (
-        <HoverLift key={collection.id}>
-          <Link href={`/products?category=${collection.handle}`} className="neo-panel focus-ring group grid min-h-72 overflow-hidden rounded-[28px] border border-white/70 transition-transform hover:-translate-y-1 md:grid-cols-[0.9fr_1.1fr]">
+        <HoverLift key={collection.id} data-animate-card>
+          <Link href={`/products?category=${collection.handle}`} className="neo-panel focus-ring group grid min-h-72 overflow-hidden rounded-[28px] border border-white/70 transition-all duration-500 hover:-translate-y-1 hover:shadow-premium md:grid-cols-[0.9fr_1.1fr]" data-cursor-hover>
             <div className="relative min-h-56 overflow-hidden rounded-[24px] bg-muted md:min-h-full">
               {collection.image ? (
                 <Image src={collection.image.url} alt={collection.image.altText ?? collection.title} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />

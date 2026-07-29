@@ -22,16 +22,16 @@ export function ProductCard({ product }: { product: Product }) {
   }, [product.id]);
 
   return (
-    <HoverLift className="group h-full">
-      <article className="neo-panel group/card flex h-full flex-col overflow-hidden rounded-[28px] border border-white/70 transition-transform hover:-translate-y-1">
-        <Link href={`/products/${product.handle}`} className="focus-ring relative aspect-[4/3] overflow-hidden rounded-[24px] bg-muted">
+    <HoverLift className="group h-full" data-animate-card>
+      <article className="neo-panel group/card flex h-full flex-col overflow-hidden rounded-[28px] border border-white/70 transition-all duration-500 hover:-translate-y-1 hover:shadow-premium">
+        <Link href={`/products/${product.handle}`} className="focus-ring relative aspect-[4/3] overflow-hidden rounded-[24px] bg-muted" data-cursor-hover>
           {product.featuredImage ? (
             <Image
               src={product.featuredImage.url}
               alt={product.featuredImage.altText ?? product.title}
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
           ) : null}
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover/card:opacity-100" />
@@ -45,7 +45,7 @@ export function ProductCard({ product }: { product: Product }) {
             <div>
               <p className="text-xs font-bold uppercase text-accent">{product.vendor}</p>
               <h2 className="mt-2 text-lg font-bold leading-tight">
-                <Link href={`/products/${product.handle}`} className="focus-ring rounded-md hover:underline">
+                <Link href={`/products/${product.handle}`} className="focus-ring rounded-md hover:underline" data-cursor-hover>
                   {product.title}
                 </Link>
               </h2>
@@ -56,6 +56,7 @@ export function ProductCard({ product }: { product: Product }) {
               className="rounded-full bg-white text-red-500 hover:bg-white soft-icon"
               onClick={() => setSaved(toggleWishlistItem(productToWishlistItem(product)))}
               aria-label={saved ? `Remove ${product.title} from wishlist` : `Add ${product.title} to wishlist`}
+              data-cursor-hover
             >
               <Heart className={`h-5 w-5 ${saved ? "fill-current" : ""}`} />
             </Button>
@@ -74,6 +75,7 @@ export function ProductCard({ product }: { product: Product }) {
                 setAdded(true);
                 window.setTimeout(() => setAdded(false), 1400);
               }}
+              data-cursor-hover
             >
               <ShoppingBag className="h-4 w-4" /> {added ? "Added" : "Add"}
             </Button>

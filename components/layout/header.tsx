@@ -1,22 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, Menu, Search, ShoppingBag, UserRound } from "lucide-react";
+import { Heart, Home, Info, Mail, Menu, PackageSearch, Search, ShoppingBag, Shapes, UserRound, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { useState } from "react";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { type ComponentProps, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AuthModal } from "@/features/customer/components/auth-modal";
 import { useDemoAuth } from "@/features/customer/lib/demo-auth";
 import { siteConfig } from "@/lib/constants";
 
+const mobileNavIcons = {
+  "/": Home,
+  "/categories": Shapes,
+  "/products": PackageSearch,
+  "/about": Info,
+  "/contact": Mail,
+  "/search": Search,
+  "/wishlist": Heart,
+  "/cart": ShoppingBag
+};
+
 export function Header() {
   const [authOpen, setAuthOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { customer } = useDemoAuth();
   const accountLabel = customer?.name || customer?.email.split("@")[0] || "Account";
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 18);
+  });
 
   return (
-    <header className="sticky top-0 z-40 bg-transparent px-4 pt-4">
-      <div className="neo-panel mx-auto flex h-16 max-w-[1504px] items-center justify-between gap-3 rounded-[32px] px-4 backdrop-blur-2xl">
+    <motion.header className="sticky top-0 z-40 bg-transparent px-4 pt-4" data-cursor-hover>
+      <motion.div
+        className="neo-panel mx-auto flex h-16 max-w-[1504px] items-center justify-between gap-3 rounded-[32px] px-4 backdrop-blur-2xl"
+        animate={{
+          backgroundColor: scrolled ? "rgb(255 255 255 / 0.9)" : "rgb(255 255 255 / 0.78)",
+          boxShadow: scrolled ? "0 24px 72px -48px rgb(15 23 42 / 0.72)" : "22px 22px 54px rgb(86 101 91 / 0.14), -18px -18px 48px rgb(255 255 255 / 0.72), inset 1px 1px 0 rgb(255 255 255 / 0.7)",
+          y: scrolled ? -2 : 0
+        }}
+        transition={{ duration: 0.28, ease: "easeOut" }}
+      >
         <Link href="/" className="focus-ring flex h-12 items-center gap-2 rounded-[24px] bg-white/60 px-4 text-lg font-black tracking-tight soft-icon" aria-label="wholesaleskart home">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-foreground text-xs text-background">WK</span>
           <span>wholesaleskart</span>
@@ -57,28 +83,85 @@ export function Header() {
             </Button>
           </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-50 bg-foreground/20 backdrop-blur-sm" />
-            <Dialog.Content className="fixed inset-x-4 top-4 z-50 rounded-lg border bg-white p-4 shadow-soft md:hidden">
-              <Dialog.Title className="text-base font-bold">Menu</Dialog.Title>
-              <nav className="mt-4 grid gap-1" aria-label="Mobile primary">
-                {[...siteConfig.nav, { href: "/search", label: "Search" }, { href: "/wishlist", label: "Wishlist" }, { href: "/cart", label: "Cart" }].map((item) => (
+            <Dialog.Overlay className="fixed inset-0 z-50 bg-foreground/20 backdrop-blur-md md:hidden" />
+            <Dialog.Content className="fixed inset-x-4 top-4 z-50 overflow-hidden rounded-[32px] border border-white/70 bg-white/72 p-3 shadow-premium backdrop-blur-2xl md:hidden">
+              <div className="neo-panel rounded-[26px] border border-white/70 p-4">
+                <div className="flex items-center justify-between gap-3">
+                  <Dialog.Title className="flex items-center gap-3 text-base font-black">
+                    <span className="grid h-11 w-11 place-items-center rounded-[18px] bg-foreground text-sm text-background shadow-premium">WK</span>
+                    <span>
+                      wholesaleskart
+                      <span className="block text-xs font-bold text-muted-foreground">Wholesale mobile accessories</span>
+                    </span>
+                  </Dialog.Title>
+                  <Dialog.Close asChild>
+                    <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full bg-white soft-icon" aria-label="Close menu">
+                      <X className="h-5 w-5" />
+                    </Button>
+                  </Dialog.Close>
+                </div>
+
+                <div className="mt-4 grid grid-cols-3 gap-2">
+                  {[
+                    { href: "/search", label: "Search", icon: Search },
+                    { href: "/wishlist", label: "Wishlist", icon: Heart },
+                    { href: "/cart", label: "Cart", icon: ShoppingBag }
+                  ].map((item) => (
+                    <Dialog.Close asChild key={item.href}>
+                      <Link href={item.href} className="focus-ring grid min-h-20 place-items-center rounded-[22px] bg-white/84 px-2 py-3 text-center text-xs font-black soft-icon">
+                        <item.icon className={`mb-2 h-5 w-5 ${item.href === "/wishlist" ? "text-red-500" : ""}`} />
+                        {item.label}
+                      </Link>
+                    </Dialog.Close>
+                  ))}
+                </div>
+              </div>
+
+              <nav className="mt-3 grid gap-2" aria-label="Mobile primary">
+                {siteConfig.nav.map((item) => {
+                  const Icon = mobileNavIcons[item.href as keyof typeof mobileNavIcons] ?? ArrowIconFallback;
+                  return (
                   <Dialog.Close asChild key={item.href}>
-                    <Link href={item.href} className="focus-ring rounded-lg px-3 py-3 text-sm font-semibold">
-                      {item.label}
+                    <Link href={item.href} className="focus-ring group flex items-center justify-between rounded-[24px] bg-white/78 px-4 py-3 text-sm font-black soft-icon transition-all hover:bg-white">
+                      <span className="inline-flex items-center gap-3">
+                        <span className="grid h-10 w-10 place-items-center rounded-[16px] bg-foreground text-background transition-transform group-hover:rotate-3">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        {item.label}
+                      </span>
+                      <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-foreground">
+                        <ArrowIconFallback className="h-4 w-4" />
+                      </span>
                     </Link>
                   </Dialog.Close>
-                ))}
+                  );
+                })}
                 <Dialog.Close asChild>
-                  <button type="button" onClick={() => setAuthOpen(true)} className="focus-ring rounded-lg px-3 py-3 text-left text-sm font-semibold">
-                    {customer ? "Account" : "Login / Register"}
+                  <button type="button" onClick={() => setAuthOpen(true)} className="focus-ring mt-1 flex items-center justify-between rounded-[24px] bg-[#dfff45] px-4 py-3 text-left text-sm font-black text-foreground shadow-premium">
+                    <span className="inline-flex items-center gap-3">
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-foreground text-background">
+                        <UserRound className="h-4 w-4" />
+                      </span>
+                      {customer ? "Account" : "Login / Register"}
+                    </span>
+                    <ArrowIconFallback className="h-4 w-4" />
                   </button>
                 </Dialog.Close>
               </nav>
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
-      </div>
+      </motion.div>
       <AuthModal open={authOpen} onOpenChange={setAuthOpen} />
-    </header>
+    </motion.header>
+  );
+}
+
+function ArrowIconFallback(props: ComponentProps<"svg">) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </svg>
   );
 }

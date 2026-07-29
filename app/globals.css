@@ -92,3 +92,100 @@ body {
     10px 10px 22px rgb(86 101 91 / 0.14),
     -8px -8px 20px rgb(255 255 255 / 0.9);
 }
+
+.animated-hero-gradient {
+  background:
+    radial-gradient(circle at var(--hero-gradient-x, 72%) var(--hero-gradient-y, 18%), rgb(217 255 77 / 0.24), transparent 20rem),
+    radial-gradient(circle at 14% 88%, rgb(45 200 200 / 0.16), transparent 22rem),
+    rgb(255 255 255 / 0.78);
+  animation: hero-gradient-drift 12s ease-in-out infinite alternate;
+}
+
+.parallax-layer {
+  transform: translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.premium-cta {
+  overflow: hidden;
+  transition: padding 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+}
+
+.premium-cta:hover {
+  box-shadow: 0 20px 48px -24px rgb(15 23 42 / 0.55);
+  transform: translateY(-1px);
+}
+
+.brand-marquee {
+  animation: marquee-left 24s linear infinite;
+  will-change: transform;
+}
+
+.testimonial-marquee {
+  animation: marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.premium-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 80;
+  height: 18px;
+  width: 18px;
+  pointer-events: none;
+  border: 1px solid rgb(15 23 42 / 0.42);
+  border-radius: 9999px;
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+  transition: height 180ms ease, width 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+  will-change: transform;
+}
+
+.premium-cursor[data-hover="true"] {
+  height: 42px;
+  width: 42px;
+  background: rgb(217 255 77 / 0.24);
+  border-color: rgb(15 23 42 / 0.22);
+  opacity: 0.9;
+}
+
+@keyframes hero-gradient-drift {
+  0% {
+    --hero-gradient-x: 68%;
+    --hero-gradient-y: 16%;
+  }
+  100% {
+    --hero-gradient-x: 82%;
+    --hero-gradient-y: 34%;
+  }
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .parallax-layer {
+    transform: none;
+  }
+
+  .premium-cursor {
+    display: none;
+  }
+}

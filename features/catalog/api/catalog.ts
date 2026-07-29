@@ -2,7 +2,7 @@ import { demoImage, demoMoney, getCollections, getProduct, getProducts } from "@
 import type { Collection, Product } from "@/types/shopify";
 
 const demoCatalog = [
-  { title: "Galaxy S26 Ultra Armor Case", type: "Phone Cases", category: "phone-cases", price: 6, max: 11, image: "https://images.unsplash.com/photo-1603313011108-4f2cbfa4f8f5?q=80&w=1200&auto=format&fit=crop", tag: "best-seller", models: ["galaxy-s26-ultra", "galaxy-s25-ultra", "samsung"] },
+  { title: "Galaxy S26 Ultra Armor Case", type: "Phone Cases", category: "phone-cases", price: 6, max: 11, image: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?q=80&w=1200&auto=format&fit=crop", tag: "best-seller", models: ["galaxy-s26-ultra", "galaxy-s25-ultra", "samsung"] },
   { title: "Redmi Note 15 Pro Clear Case", type: "Phone Cases", category: "phone-cases", price: 4, max: 8, image: "https://images.unsplash.com/photo-1601972602237-8c79241e468b?q=80&w=1200&auto=format&fit=crop", tag: "new", models: ["redmi-note-15-pro-5g", "redmi-note-15-5g", "redmi"] },
   { title: "Realme GT 7 Pro MagSafe Case", type: "Phone Cases", category: "phone-cases", price: 7, max: 13, image: "https://images.unsplash.com/photo-1601593346740-925612772716?q=80&w=1200&auto=format&fit=crop", tag: "best-seller", models: ["realme-gt-7-pro", "realme-gt-neo-7", "realme"] },
   { title: "Oppo Reno 15 Tempered Glass", type: "Screen Guards", category: "screen-guards", price: 3, max: 6, image: "https://images.unsplash.com/photo-1585060544812-6b45742d762f?q=80&w=1200&auto=format&fit=crop", tag: "new", models: ["oppo-reno-15-pro", "oppo-reno-15", "oppo"] },
