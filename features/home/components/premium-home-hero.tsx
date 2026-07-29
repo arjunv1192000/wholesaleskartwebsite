@@ -25,7 +25,6 @@ export function PremiumHomeHero({ products }: { products: Product[] }) {
   const leadProduct = products[0];
   const clearCase = products[1] ?? products[0];
   const screenGuard = products[3] ?? products[0];
-  const charger = products[6] ?? products[0];
   const bundle = products[11] ?? products[0];
 
   const { scrollYProgress } = useScroll({

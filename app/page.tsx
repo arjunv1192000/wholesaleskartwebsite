@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BarChart3, Crown, PackageCheck, ShieldCheck, Smartphone, Star, Tags, Truck } from "lucide-react";
+import { ArrowRight, PackageCheck, ShieldCheck, Smartphone, Star, Tags, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CategoryGrid } from "@/features/catalog/components/category-grid";
 import { ProductGrid } from "@/features/catalog/components/product-grid";

@@ -83,9 +83,9 @@ export function Header() {
             </Button>
           </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-50 bg-foreground/20 backdrop-blur-md md:hidden" />
-            <Dialog.Content className="fixed inset-x-4 top-4 z-50 overflow-hidden rounded-[32px] border border-white/70 bg-white/72 p-3 shadow-premium backdrop-blur-2xl md:hidden">
-              <div className="neo-panel rounded-[26px] border border-white/70 p-4">
+            <Dialog.Overlay className="fixed inset-0 z-50 bg-foreground/40 backdrop-blur-lg md:hidden" />
+            <Dialog.Content className="fixed inset-x-3 top-3 z-50 max-h-[calc(100svh-1.5rem)] overflow-y-auto rounded-[30px] border border-white/90 bg-[#f7faf5]/95 p-3 shadow-premium backdrop-blur-xl md:hidden">
+              <div className="rounded-[24px] border border-white/90 bg-white/96 p-4 shadow-[0_18px_42px_rgb(15_23_42_/_0.12)]">
                 <div className="flex items-center justify-between gap-3">
                   <Dialog.Title className="flex items-center gap-3 text-base font-black">
                     <span className="grid h-11 w-11 place-items-center rounded-[18px] bg-foreground text-sm text-background shadow-premium">WK</span>
@@ -95,7 +95,7 @@ export function Header() {
                     </span>
                   </Dialog.Title>
                   <Dialog.Close asChild>
-                    <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full bg-white soft-icon" aria-label="Close menu">
+                    <Button variant="ghost" size="icon" className="h-11 w-11 shrink-0 rounded-full bg-white shadow-[0_8px_20px_rgb(15_23_42_/_0.12)]" aria-label="Close menu">
                       <X className="h-5 w-5" />
                     </Button>
                   </Dialog.Close>
@@ -108,7 +108,7 @@ export function Header() {
                     { href: "/cart", label: "Cart", icon: ShoppingBag }
                   ].map((item) => (
                     <Dialog.Close asChild key={item.href}>
-                      <Link href={item.href} className="focus-ring grid min-h-20 place-items-center rounded-[22px] bg-white/84 px-2 py-3 text-center text-xs font-black soft-icon">
+                      <Link href={item.href} className="focus-ring grid min-h-20 place-items-center rounded-[22px] bg-white px-2 py-3 text-center text-xs font-black shadow-[0_10px_24px_rgb(15_23_42_/_0.08)]">
                         <item.icon className={`mb-2 h-5 w-5 ${item.href === "/wishlist" ? "text-red-500" : ""}`} />
                         {item.label}
                       </Link>
@@ -122,14 +122,14 @@ export function Header() {
                   const Icon = mobileNavIcons[item.href as keyof typeof mobileNavIcons] ?? ArrowIconFallback;
                   return (
                   <Dialog.Close asChild key={item.href}>
-                    <Link href={item.href} className="focus-ring group flex items-center justify-between rounded-[24px] bg-white/78 px-4 py-3 text-sm font-black soft-icon transition-all hover:bg-white">
+                    <Link href={item.href} className="focus-ring group flex items-center justify-between rounded-[24px] border border-white/90 bg-[#f9fbf7] px-4 py-3 text-sm font-black shadow-[0_12px_28px_rgb(15_23_42_/_0.10)] transition-all hover:bg-white">
                       <span className="inline-flex items-center gap-3">
                         <span className="grid h-10 w-10 place-items-center rounded-[16px] bg-foreground text-background transition-transform group-hover:rotate-3">
                           <Icon className="h-4 w-4" />
                         </span>
                         {item.label}
                       </span>
-                      <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-foreground">
+                      <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-foreground shadow-[0_8px_18px_rgb(15_23_42_/_0.10)]">
                         <ArrowIconFallback className="h-4 w-4" />
                       </span>
                     </Link>
